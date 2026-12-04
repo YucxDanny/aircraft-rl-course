@@ -11,7 +11,7 @@ if [[ "$PLATFORM" == h100 ]]; then
     *) echo "expected verllr or smoke" >&2; exit 2 ;;
   esac
 else
-  case "${1:?expected experiment name}" in base|turn|dapo|constraint|drgrpo) ;; *) exit 2 ;; esac
+  case "${1:?expected experiment name}" in base|turn|dapo|constraint|drgrpo) ;; *) echo "expected base, turn, dapo, constraint or drgrpo" >&2; exit 2 ;; esac
   run="v3x6-$1"
   cfg="$REPO_DIR/configs/rtx5090/train-$run.json"
 fi

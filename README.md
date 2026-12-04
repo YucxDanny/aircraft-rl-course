@@ -28,7 +28,7 @@
 
 `REPO_DIR` 默认由脚本定位。可设置绝对路径 `VENV`（默认仓库下的 `.venv-h100` 或 `.venv-rtx5090`）、`HF_HOME`（默认 `.hf-cache/`）、`DATA_DIR`（默认 `data/`）、`OUT_DIR`（默认 `outputs/`）和 `EVAL_DIR`（默认同 `OUT_DIR`）。安装允许覆盖 `PYTHON` 和 `TORCH_INDEX_URL`。5090 支持把 `VENV` 放到节点本地盘，把 `VENV_TAR` 放到持久盘；默认缓存名按 venv 路径、解释器和架构区分。复用 tar 时应使用相同镜像、解释器和 venv 绝对路径。
 
-在可联网的准备环境用同一 HF 缓存下载固定 revision，以下以 H100 的默认 venv 为例。训练与模型评测默认离线运行。
+在可联网的准备环境用同一 HF 缓存下载固定 revision，以下以 H100 的默认 venv 为例。训练与模型评测默认离线运行。setup 脚本最后会检查 GPU，因此建议直接在联网的 GPU 节点上完成安装与下载；在纯 CPU 机器上运行时，包已装好但最后的 GPU 检查会报错，可忽略。
 
 ```bash
 export HF_HOME="${HF_HOME:-$PWD/.hf-cache}"
@@ -146,7 +146,7 @@ uv run --with numpy --with matplotlib python analysis/analyze.py \
   --train-dir "$out" --val-dir "$evals" --eval-dir "$evals" --output-dir "$out/analysis/h100"
 ```
 
-五变体分析还读取未训练模型的验证和测试、初始策略的测试。H100 分析还需要随机、初始、未训练、早期 v1 第 200 步及最终第 80 步的测试记录；其中历史 v1 记录的目录名为 `eval-v1-ckpt200-test`。如果保留原归档的目录层级，可只传 `--data-dir <归档根目录>`。参数对应的环境变量是 `ANALYSIS_DATA_DIR`、`TRAIN_DIR`、`EVAL_DIR`、`VAL_DIR`（H100）和 `ANALYSIS_OUT_DIR`。图中中文使用系统字体，可按系统安装情况调整字体。
+五变体分析还读取未训练模型的验证和测试、初始策略的测试。H100 分析还需要随机、初始、未训练、早期 v1 第 200 步及最终第 80 步的测试记录；其中历史 v1 记录的目录名为 `eval-v1-ckpt200-test`。发布入口没有封装这一早期对照，需要时可手动训练 `configs/archive/train-2gpu.json`（`accelerate launch --config_file configs/h100/accelerate_2gpu.yaml -m aircraft_rl.train --config configs/archive/train-2gpu.json`），再用 `python -m aircraft_rl.evaluate --method model --data data/test.jsonl --revision <model_revision> --adapter <输出目录>/checkpoint-200/adapter --output "$EVAL_DIR/eval-v1-ckpt200-test"` 生成测试记录；否则该行只能视为原报告数字。如果保留原归档的目录层级，可只传 `--data-dir <归档根目录>`。参数对应的环境变量是 `ANALYSIS_DATA_DIR`、`TRAIN_DIR`、`EVAL_DIR`、`VAL_DIR`（H100）和 `ANALYSIS_OUT_DIR`。图中中文使用系统字体，可按系统安装情况调整字体。
 
 ## 测试与已知问题
 
@@ -156,7 +156,7 @@ uv run --python 3.10 --with torch==2.6.0 --with-requirements requirements.txt --
 
 本地 Apple Silicon 的受限环境中，PyTorch 2.6.0 自带 OpenMP 在子进程触发过 `OMP: Error #179: Function Can't open SHM failed`。本次验收单独将 `DYLD_LIBRARY_PATH` 指向含 LLVM OpenMP 22.1.0 的目录，使用上面同一条命令，64 项 CPU 测试通过。
 
-默认 pytest 排除 `tests/test_rollout_batched_gpu.py`。该手动程序在导入时即加载固定版本 4B 权重，在 CUDA 上打印单任务一致性及双任务动作、奖励对照。在已准备 GPU 环境和模型缓存的仓库根目录可运行 `PYTHONPATH=. .venv-h100/bin/python tests/test_rollout_batched_gpu.py`。
+默认 pytest 排除 `tests/test_rollout_batched_gpu.py`。该手动程序在导入时即加载固定版本 4B 权重，在 CUDA 上打印单任务一致性及双任务动作、奖励对照。在已准备 GPU 环境和模型缓存的仓库根目录可运行 `HF_HOME=$PWD/.hf-cache HF_HUB_OFFLINE=1 PYTHONPATH=. .venv-h100/bin/python tests/test_rollout_batched_gpu.py`。
 
 - 后期更新可能降低可行率与奖励。例如逐轮奖励在第 70 步选点，测试奖励 0.529，第 100 步降至 0.413。报告主结果使用验证集选点。
 - bf16 下，缓存式生成与完整序列训练前向存在固有舍入差异。`old_new_logprob_delta_max` 在 verl 路径记录采样 logprob 与更新前重算值的最大偏差；训练在参数更新前重算 old logprob。该诊断量与更新后的策略变化含义不同。

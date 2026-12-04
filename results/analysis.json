@@ -1,0 +1,192 @@
+{
+ "test_stats": {
+  "random": [
+   0.34437949734366113,
+   0.453125,
+   0.078125
+  ],
+  "initial": [
+   0.3994075535295784,
+   0.4921875,
+   0.0
+  ],
+  "base": [
+   0.354027964507991,
+   0.484375,
+   0.0546875
+  ],
+  "v1-ckpt200": [
+   0.5241117217801021,
+   0.625,
+   0.005208333333333333
+  ],
+  "verllr-ckpt80": [
+   0.5489838166753077,
+   0.6875,
+   0.0078125
+  ]
+ },
+ "paired": {
+  "base": {
+   "delta": 0.1949558521673167,
+   "ci": [
+    0.12871490213840042,
+    0.26123025858368676
+   ],
+   "p": 4.999750012499375e-05,
+   "better": 111,
+   "worse": 16,
+   "tie": 1,
+   "feas_gain": 38,
+   "feas_loss": 12
+  },
+  "initial": {
+   "delta": 0.14957626314572928,
+   "ci": [
+    0.08290697883047013,
+    0.21511445883810643
+   ],
+   "p": 4.999750012499375e-05,
+   "better": 94,
+   "worse": 34,
+   "tie": 0,
+   "feas_gain": 39,
+   "feas_loss": 14
+  },
+  "v1-ckpt200": {
+   "delta": 0.024872094895205518,
+   "ci": [
+    -0.032747202817474265,
+    0.08417646554310754
+   ],
+   "p": 0.4094795260236988,
+   "better": 62,
+   "worse": 66,
+   "tie": 0,
+   "feas_gain": 24,
+   "feas_loss": 16
+  }
+ },
+ "n_fail": 40,
+ "violations": {
+  "wing_loading_high": 18,
+  "stability_low": 22,
+  "aspect_ratio_high": 3,
+  "stability_high": 1
+ },
+ "feature_success_vs_fail": {
+  "mass_kg": [
+   11.103022727272728,
+   11.987224999999999
+  ],
+  "speed_mps": [
+   22.316511363636366,
+   23.166475
+  ],
+  "max_wing_loading": [
+   123.45582954545453,
+   112.71154999999999
+  ],
+  "min_static_margin": [
+   0.08033863636363635,
+   0.08442000000000001
+  ]
+ },
+ "action_errors": {
+  "ok": 381,
+  "result outside absolute design bounds": 3
+ },
+ "fails_also_failed_by_base": 28,
+ "examples": [
+  {
+   "task": "test-0003",
+   "req": {
+    "mass_kg": 13.395,
+    "speed_mps": 20.166,
+    "max_wing_loading": 128.491,
+    "min_static_margin": 0.0978
+   },
+   "final": {
+    "span_m": 2.7099450000000003,
+    "wing_area_m2": 0.9071370000000001,
+    "tail_area_m2": 0.22440127499999998
+   },
+   "violations": {
+    "wing_loading_high": 0.12736912071259754
+   },
+   "actions": [
+    "{\"span_scale\": 1.05, \"wing_area_scale\": 1.10, \"tail_area_scale\": 0.90}",
+    "{\"span_scale\": 1.00, \"wing_area_scale\": 1.05, \"tail_area_scale\": 0.85}",
+    "{\"span_scale\": 1.00, \"wing_area_scale\": 1.00, \"tail_area_scale\": 0.85}"
+   ]
+  },
+  {
+   "task": "test-0005",
+   "req": {
+    "mass_kg": 13.782,
+    "speed_mps": 20.648,
+    "max_wing_loading": 117.534,
+    "min_static_margin": 0.066
+   },
+   "final": {
+    "span_m": 3.5094843,
+    "wing_area_m2": 0.91333,
+    "tail_area_m2": 0.1781685
+   },
+   "violations": {
+    "wing_loading_high": 0.25947633948480964
+   },
+   "actions": [
+    "{\"span_scale\": 1.05, \"wing_area_scale\": 1.1, \"tail_area_scale\": 0.9}",
+    "{\"span_scale\": 0.95, \"wing_area_scale\": 1.0, \"tail_area_scale\": 0.85}",
+    "{\"span_scale\": 0.9, \"wing_area_scale\": 0.95, \"tail_area_scale\": 0.85}"
+   ]
+  },
+  {
+   "task": "test-0009",
+   "req": {
+    "mass_kg": 14.555,
+    "speed_mps": 23.907,
+    "max_wing_loading": 98.872,
+    "min_static_margin": 0.0824
+   },
+   "final": {
+    "span_m": 3.6478575,
+    "wing_area_m2": 0.9893730000000002,
+    "tail_area_m2": 0.16978027499999998
+   },
+   "violations": {
+    "wing_loading_high": 0.45964701554509646
+   },
+   "actions": [
+    "{\"span_scale\": 1.05, \"wing_area_scale\": 1.10, \"tail_area_scale\": 0.90}",
+    "{\"span_scale\": 0.95, \"wing_area_scale\": 1.05, \"tail_area_scale\": 0.85}",
+    "{\"span_scale\": 1.00, \"wing_area_scale\": 1.00, \"tail_area_scale\": 0.85}"
+   ]
+  }
+ ],
+ "val_curve": {
+  "10": 0.3620148709665119,
+  "20": 0.37968134859992564,
+  "30": 0.3265248798455545,
+  "40": 0.39296684211633726,
+  "50": 0.531284422733526,
+  "60": 0.3861018077845057,
+  "70": 0.4324792814289792,
+  "80": 0.5702318805402146,
+  "90": 0.5249527829412849,
+  "100": 0.47117957317421133
+ },
+ "train_ma10": [
+  0.406,
+  0.396,
+  0.433,
+  0.368,
+  0.386,
+  0.433,
+  0.357,
+  0.516,
+  0.528,
+  0.471
+ ]
+}

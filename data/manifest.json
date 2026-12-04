@@ -1,0 +1,7 @@
+{
+  "seed": 42,
+  "train": 256,
+  "val": 64,
+  "test": 128,
+  "scope": "IID continuous task split; not topology or out-of-distribution generalization"
+}

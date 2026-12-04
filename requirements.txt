@@ -1,0 +1,6 @@
+# Install NVIDIA PyTorch separately first (see README).
+transformers==4.57.1
+peft==0.17.1
+accelerate==1.10.1
+numpy==2.2.6
+pytest==8.4.2

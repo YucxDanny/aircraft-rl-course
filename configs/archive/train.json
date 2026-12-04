@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "data": "data/train.jsonl",
+  "output": "outputs/grpo",
+  "seed": 42,
+  "steps": 200,
+  "group_size": 4,
+  "turns": 3,
+  "max_new_tokens": 128,
+  "context_tokens": 4096,
+  "learning_rate": 0.00002,
+  "beta": 0.02,
+  "clip_epsilon": 0.2,
+  "temperature": 1.0,
+  "ppo_epochs": 1,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "save_every": 20,
+  "precision": "bf16",
+  "gradient_checkpointing": true
+}

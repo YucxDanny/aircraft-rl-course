@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aircraft-rl-course"
+version = "0.1.0"
+description = "Short-horizon aircraft parameter optimization with LoRA GRPO"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["aircraft_rl*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--ignore=tests/test_rollout_batched_gpu.py"

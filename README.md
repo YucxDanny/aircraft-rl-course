@@ -61,7 +61,7 @@ PY
 | `archive/train-2gpu` | grpo | 2e-05 | 200 / 20 | 2×1×4 = 8 | 0.02 | 0.2/0.2 | score | std | 轨迹均值 | false |
 | `archive/train` | grpo | 2e-05 | 200 / 20 | 4×1×4 = 16 | 0.02 | 0.2/0.2 | score | std | 轨迹均值 | false |
 
-所有 `verl` 配置使用 4 个 mini-batch、dual-clip 系数 3。只有 5090 五变体启用 `batched_rollout` 并关闭 `gradient_checkpointing`。逐轮奖励计算从当前轮到终局的收益；constraint 额外扣除违反量之和的 0.5 倍。DAPO 的动态采样屏蔽同奖组的策略损失，每步仍生成表中所列轨迹。Dr.GRPO 保留组内去均值，按固定最大 token 预算归一化损失。早期 `grpo` 按轨迹归一后在组内平均，表中的“轨迹均值”指这条实现路径。
+所有 `verl` 配置使用 4 个 mini-batch、dual-clip 系数 3，并启用 `batched_rollout`、关闭 `gradient_checkpointing`（历史 H100 实验运行于引入 `batched_rollout` 之前，当时开启梯度检查点）。逐轮奖励计算从当前轮到终局的收益；constraint 额外扣除违反量之和的 0.5 倍。DAPO 的动态采样屏蔽同奖组的策略损失，每步仍生成表中所列轨迹。Dr.GRPO 保留组内去均值，按固定最大 token 预算归一化损失。早期 `grpo` 按轨迹归一后在组内平均，表中的“轨迹均值”指这条实现路径。
 
 归档配置的用途如下。
 

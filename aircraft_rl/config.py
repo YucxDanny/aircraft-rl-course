@@ -22,6 +22,9 @@ def validate_config(cfg):
         raise ValueError('invalid sampling/optimizer settings')
     if cfg['precision'] not in ('no','bf16'):
         raise ValueError('supported precision: no or bf16')
+    micro=cfg.get('train_micro_tokens')
+    if micro is not None and (type(micro) is not int or micro<1):
+        raise ValueError('train_micro_tokens must be a positive integer')
     objective=cfg.get('objective','grpo')
     if objective not in ('grpo','verl'):raise ValueError('objective must be grpo or verl')
     variants = ('advantage_norm', 'loss_agg', 'clip_epsilon_high', 'dynamic_sampling',
